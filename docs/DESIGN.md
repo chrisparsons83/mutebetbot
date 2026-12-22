@@ -119,7 +119,7 @@ Every setting has a safe default so the bot works the moment it joins. Changes a
 | Setting | Default | Allowed values | Notes |
 | --- | --- | --- | --- |
 | `max_concurrent_mutes` | 3 | 1–25 | Cap on simultaneous bet-mutes. Over the cap, a mute is rejected and kept, unless the winner chooses to wait in line. |
-| `mute_expiry` | 30 days | 7d, 30d, 90d, 365d, never | Snapshotted onto each token at issue. |
+| `mute_expiry` | 365 days | 7d, 30d, 90d, 365d, never | Snapshotted onto each token at issue. |
 | `allowed_durations` | 30m, 1h, 2h, 6h, 24h | Any subset of those five | Controls the `duration` choices offered by `/bet create`. |
 | `confirm_window` | 72 h | 1 h–14 d | Unanswered claims become Disputed. |
 | `target_cooldown` | 24 h | 0–7 d | Minimum gap between the end of one bet-mute on a user and the start of the next. |

@@ -1,0 +1,1 @@
+ALTER TABLE "guilds" ALTER COLUMN "token_expiry" SET DEFAULT '365d';

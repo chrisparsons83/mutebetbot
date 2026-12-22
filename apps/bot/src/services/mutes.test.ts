@@ -43,7 +43,7 @@ describe.runIf(hasTestDb)('granted mutes (integration, Discord stubbed)', () => 
     const now = new Date();
     const { token, dmSent } = await grantToken(app, g, now);
     expect(token).toMatchObject({ betId: null, grantedBy: g.adminId, holderId: g.holder.id, targetId: g.target.id, durationS: 1800, status: 'available' });
-    expect(token.expiresAt!.getTime() - now.getTime()).toBe(30 * 24 * H);
+    expect(token.expiresAt!.getTime() - now.getTime()).toBe(365 * 24 * H);
     expect(dmSent).toBe(true);
     const dm = dms.find((d) => d.userId === g.holder.id)!;
     expect(dm.content).toContain(`<@${g.adminId}>`);
