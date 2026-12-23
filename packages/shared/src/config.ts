@@ -23,7 +23,7 @@ export interface GuildConfig {
 
 export const DEFAULT_CONFIG: GuildConfig = {
   maxConcurrentMutes: 3,
-  tokenExpiry: '30d',
+  tokenExpiry: '365d',
   allowedDurations: [...MUTE_DURATION_KEYS],
   confirmWindowS: 72 * 3600,
   targetCooldownS: 24 * 3600,

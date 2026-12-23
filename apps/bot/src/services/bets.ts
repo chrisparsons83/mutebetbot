@@ -22,7 +22,7 @@ import {
   type DbOrTx,
   type TokenRow,
 } from '@mutebetbot/db';
-import type { ClaimKind } from '@mutebetbot/shared';
+import { DEFAULT_CONFIG, type ClaimKind } from '@mutebetbot/shared';
 import { escapeMarkdown } from 'discord.js';
 import type { App } from '../context.ts';
 import { explain } from '../copy.ts';
@@ -156,7 +156,7 @@ async function applyOutcome(
   const row = await transitionBet(tx, bet.id, from, 'resolved', { winnerId: outcome.winnerId, resolvedBy: actorId, resolvedAt: now });
   if (!row) throw new UserError('That bet was already settled.');
   const guild = await getGuild(tx, bet.guildId);
-  const expiry = guild ? toGuildConfig(guild).tokenExpiry : '30d';
+  const expiry = guild ? toGuildConfig(guild).tokenExpiry : DEFAULT_CONFIG.tokenExpiry;
   const token = await insertToken(tx, {
     guildId: bet.guildId,
     betId: bet.id,
